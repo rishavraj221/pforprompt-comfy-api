@@ -708,6 +708,173 @@ class PromptServer():
                 }
                 return web.json_response({"error": error, "node_errors": {}}, status=400)
 
+        @routes.post("/workflow")
+        async def post_workflow(request):
+            logging.info("got workflow")
+            try:
+                # Import the converter function
+                from workflow_converter import convert_workflow_to_prompt
+                
+                json_data = await request.json()
+                json_data = self.trigger_on_prompt(json_data)
+
+                if "number" in json_data:
+                    number = float(json_data['number'])
+                else:
+                    number = self.number
+                    if "front" in json_data:
+                        if json_data['front']:
+                            number = -number
+
+                    self.number += 1
+
+                # Convert workflow to prompt format
+                try:
+                    prompt = convert_workflow_to_prompt(json_data)
+                    prompt_id = str(json_data.get("prompt_id", uuid.uuid4()))
+
+                    partial_execution_targets = None
+                    if "partial_execution_targets" in json_data:
+                        partial_execution_targets = json_data["partial_execution_targets"]
+
+                    valid = await execution.validate_prompt(prompt_id, prompt, partial_execution_targets)
+                    extra_data = {}
+                    if "extra_data" in json_data:
+                        extra_data = json_data["extra_data"]
+
+                    if "client_id" in json_data:
+                        extra_data["client_id"] = json_data["client_id"]
+                    
+                    if valid[0]:
+                        outputs_to_execute = valid[2]
+                        self.prompt_queue.put((number, prompt_id, prompt, extra_data, outputs_to_execute))
+                        response = {"prompt_id": prompt_id, "number": number, "node_errors": valid[3]}
+                        return web.json_response(response)
+                    else:
+                        logging.warning("invalid workflow: {}".format(valid[1]))
+                        return web.json_response({"error": valid[1], "node_errors": valid[3]}, status=400)
+                        
+                except Exception as e:
+                    logging.error(f"Workflow conversion error: {str(e)}")
+                    error = {
+                        "type": "workflow_conversion_error",
+                        "message": f"Failed to convert workflow: {str(e)}",
+                        "details": str(e),
+                        "extra_info": {}
+                    }
+                    return web.json_response({"error": error, "node_errors": {}}, status=400)
+                    
+            except Exception as e:
+                logging.error(f"Workflow endpoint error: {str(e)}")
+                error = {
+                    "type": "workflow_error",
+                    "message": f"Invalid workflow format: {str(e)}",
+                    "details": str(e),
+                    "extra_info": {}
+                }
+                return web.json_response({"error": error, "node_errors": {}}, status=400)
+
+        @routes.post("/workflow/fresh")
+        async def post_workflow_fresh(request):
+            logging.info("got fresh workflow")
+            try:
+                # Import the converter function
+                from workflow_converter import convert_workflow_to_prompt
+                import random
+                import time
+                
+                json_data = await request.json()
+                json_data = self.trigger_on_prompt(json_data)
+
+                if "number" in json_data:
+                    number = float(json_data['number'])
+                else:
+                    number = self.number
+                    if "front" in json_data:
+                        if json_data['front']:
+                            number = -number
+
+                    self.number += 1
+
+                # Modify workflow to ensure fresh execution
+                try:
+                    # Generate fresh seed and modify workflow
+                    fresh_seed = random.randint(1, 2**32 - 1)
+                    
+                    # Find and update KSampler nodes
+                    for node in json_data.get("nodes", []):
+                        if node.get("type") == "KSampler" and "widgets_values" in node:
+                            # Update the seed (first widget value)
+                            if len(node["widgets_values"]) > 0:
+                                node["widgets_values"][0] = fresh_seed
+                    
+                    # Also update any other randomizable parameters
+                    for node in json_data.get("nodes", []):
+                        if node.get("type") == "EmptyLatentImage" and "widgets_values" in node:
+                            # Randomize dimensions slightly for variety
+                            if len(node["widgets_values"]) >= 2:
+                                # Keep dimensions but add some variation
+                                base_width = node["widgets_values"][0]
+                                base_height = node["widgets_values"][1]
+                                # Add small random variation (±32 pixels)
+                                node["widgets_values"][0] = max(256, base_width + random.randint(-32, 32))
+                                node["widgets_values"][1] = max(256, base_height + random.randint(-32, 32))
+                    
+                    # Convert workflow to prompt format
+                    prompt = convert_workflow_to_prompt(json_data)
+                    prompt_id = str(json_data.get("prompt_id", uuid.uuid4()))
+
+                    partial_execution_targets = None
+                    if "partial_execution_targets" in json_data:
+                        partial_execution_targets = json_data["partial_execution_targets"]
+
+                    valid = await execution.validate_prompt(prompt_id, prompt, partial_execution_targets)
+                    extra_data = {}
+                    if "extra_data" in json_data:
+                        extra_data = json_data["extra_data"]
+
+                    if "client_id" in json_data:
+                        extra_data["client_id"] = json_data["client_id"]
+                    
+                    # Add fresh execution flag to extra_data
+                    extra_data["fresh_execution"] = True
+                    extra_data["generated_seed"] = fresh_seed
+                    
+                    if valid[0]:
+                        outputs_to_execute = valid[2]
+                        self.prompt_queue.put((number, prompt_id, prompt, extra_data, outputs_to_execute))
+                        response = {
+                            "prompt_id": prompt_id, 
+                            "number": number, 
+                            "node_errors": valid[3],
+                            "fresh_seed": fresh_seed,
+                            "message": "Workflow modified for fresh execution"
+                        }
+                        return web.json_response(response)
+                    else:
+                        logging.warning("invalid fresh workflow: {}".format(valid[1]))
+                        return web.json_response({"error": valid[1], "node_errors": valid[3]}, status=400)
+                        
+                except Exception as e:
+                    logging.error(f"Fresh workflow conversion error: {str(e)}")
+                    error = {
+                        "type": "fresh_workflow_conversion_error",
+                        "message": f"Failed to convert fresh workflow: {str(e)}",
+                        "details": str(e),
+                        "extra_info": {}
+                    }
+                    return web.json_response({"error": error, "node_errors": {}}, status=400)
+                    
+            except Exception as e:
+                logging.error(f"Fresh workflow endpoint error: {str(e)}")
+                error = {
+                    "type": "fresh_workflow_error",
+                    "message": f"Invalid fresh workflow format: {str(e)}",
+                    "details": str(e),
+                    "extra_info": {}
+                }
+                return web.json_response({"error": error, "node_errors": {}}, status=400)
+
         @routes.post("/queue")
         async def post_queue(request):
             json_data =  await request.json()

@@ -1,0 +1,1403 @@
+{
+	"info": {
+		"_postman_id": "comfyui-api-collection",
+		"name": "ComfyUI API Collection",
+		"description": "Comprehensive API collection for ComfyUI workflow execution and management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Core Workflow APIs",
+			"item": [
+				{
+					"name": "Submit Workflow (Chrome Compatible)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB,en-US;q=0.9,en;q=0.8"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "max-age=0"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Comfy-User",
+								"value": ""
+							},
+							{
+								"key": "Origin",
+								"value": "{{base_url}}"
+							},
+							{
+								"key": "Referer",
+								"value": "{{base_url}}/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-origin"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"client_id\": \"{{$randomUUID}}\",\n  \"prompt\": {\n    \"3\": {\n      \"inputs\": {\n        \"seed\": 282129603719869,\n        \"steps\": 20,\n        \"cfg\": 8,\n        \"sampler_name\": \"euler\",\n        \"scheduler\": \"normal\",\n        \"denoise\": 1,\n        \"model\": [\n          \"4\",\n          0\n        ],\n        \"positive\": [\n          \"6\",\n          0\n        ],\n        \"negative\": [\n          \"7\",\n          0\n        ],\n        \"latent_image\": [\n          \"5\",\n          0\n        ]\n      },\n      \"class_type\": \"KSampler\",\n      \"_meta\": {\n        \"title\": \"KSampler\"\n      }\n    },\n    \"4\": {\n      \"inputs\": {\n        \"ckpt_name\": \"v1-5-pruned-emaonly-fp16.safetensors\"\n      },\n      \"class_type\": \"CheckpointLoaderSimple\",\n      \"_meta\": {\n        \"title\": \"Load Checkpoint\"\n      }\n    },\n    \"5\": {\n      \"inputs\": {\n        \"width\": 512,\n        \"height\": 512,\n        \"batch_size\": 2\n      },\n      \"class_type\": \"EmptyLatentImage\",\n      \"_meta\": {\n        \"title\": \"Empty Latent Image\"\n      }\n    },\n    \"6\": {\n      \"inputs\": {\n        \"text\": \"aesthetic office next gen\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"7\": {\n      \"inputs\": {\n        \"text\": \"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"8\": {\n      \"inputs\": {\n        \"samples\": [\n          \"3\",\n          0\n        ],\n        \"vae\": [\n          \"4\",\n          2\n        ]\n      },\n      \"class_type\": \"VAEDecode\",\n      \"_meta\": {\n        \"title\": \"VAE Decode\"\n      }\n    },\n    \"9\": {\n      \"inputs\": {\n        \"filename_prefix\": \"ComfyUI\",\n        \"images\": [\n          \"8\",\n          0\n        ]\n      },\n      \"class_type\": \"SaveImage\",\n      \"_meta\": {\n        \"title\": \"Save Image\"\n      }\n    }\n  },\n  \"extra_data\": {\n    \"extra_pnginfo\": {\n      \"workflow\": {\n        \"id\": \"67331c09-54ac-4dd5-8fab-d041bb9efb83\",\n        \"revision\": 0,\n        \"last_node_id\": 9,\n        \"last_link_id\": 9,\n        \"nodes\": [\n          {\n            \"id\": 4,\n            \"type\": \"CheckpointLoaderSimple\",\n            \"pos\": [26, 474],\n            \"size\": [315, 98],\n            \"flags\": {},\n            \"order\": 0,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"MODEL\",\n                \"type\": \"MODEL\",\n                \"slot_index\": 0,\n                \"links\": [1]\n              },\n              {\n                \"name\": \"CLIP\",\n                \"type\": \"CLIP\",\n                \"slot_index\": 1,\n                \"links\": [3, 5]\n              },\n              {\n                \"name\": \"VAE\",\n                \"type\": \"VAE\",\n                \"slot_index\": 2,\n                \"links\": [8]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CheckpointLoaderSimple\",\n              \"models\": [\n                {\n                  \"name\": \"v1-5-pruned-emaonly-fp16.safetensors\",\n                  \"url\": \"https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors?download=true\",\n                  \"directory\": \"checkpoints\"\n                }\n              ]\n            },\n            \"widgets_values\": [\"v1-5-pruned-emaonly-fp16.safetensors\"]\n          },\n          {\n            \"id\": 8,\n            \"type\": \"VAEDecode\",\n            \"pos\": [1209, 188],\n            \"size\": [210, 46],\n            \"flags\": {},\n            \"order\": 5,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"samples\",\n                \"type\": \"LATENT\",\n                \"link\": 7\n              },\n              {\n                \"name\": \"vae\",\n                \"type\": \"VAE\",\n                \"link\": 8\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"IMAGE\",\n                \"type\": \"IMAGE\",\n                \"slot_index\": 0,\n                \"links\": [9]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"VAEDecode\"\n            },\n            \"widgets_values\": []\n          },\n          {\n            \"id\": 6,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [415, 186],\n            \"size\": [422.84503173828125, 164.31304931640625],\n            \"flags\": {},\n            \"order\": 2,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 3\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [4]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"aesthetic office next gen\"]\n          },\n          {\n            \"id\": 7,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [413, 389],\n            \"size\": [425.27801513671875, 180.6060791015625],\n            \"flags\": {},\n            \"order\": 3,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 5\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [6]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\"]\n          },\n          {\n            \"id\": 9,\n            \"type\": \"SaveImage\",\n            \"pos\": [1475.568359375, 284.2596130371094],\n            \"size\": [210, 270],\n            \"flags\": {},\n            \"order\": 6,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"images\",\n                \"type\": \"IMAGE\",\n                \"link\": 9\n              }\n            ],\n            \"outputs\": [],\n            \"properties\": {},\n            \"widgets_values\": [\"ComfyUI\"]\n          },\n          {\n            \"id\": 3,\n            \"type\": \"KSampler\",\n            \"pos\": [863, 186],\n            \"size\": [315, 262],\n            \"flags\": {},\n            \"order\": 4,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"model\",\n                \"type\": \"MODEL\",\n                \"link\": 1\n              },\n              {\n                \"name\": \"positive\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 4\n              },\n              {\n                \"name\": \"negative\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 6\n              },\n              {\n                \"name\": \"latent_image\",\n                \"type\": \"LATENT\",\n                \"link\": 2\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [7]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"KSampler\"\n            },\n            \"widgets_values\": [282129603719869, \"randomize\", 20, 8, \"euler\", \"normal\", 1]\n          },\n          {\n            \"id\": 5,\n            \"type\": \"EmptyLatentImage\",\n            \"pos\": [473, 609],\n            \"size\": [315, 106],\n            \"flags\": {},\n            \"order\": 1,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [2]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"EmptyLatentImage\"\n            },\n            \"widgets_values\": [512, 512, 2]\n          }\n        ],\n        \"links\": [\n          [1, 4, 0, 3, 0, \"MODEL\"],\n          [2, 5, 0, 3, 3, \"LATENT\"],\n          [3, 4, 1, 6, 0, \"CLIP\"],\n          [4, 6, 0, 3, 1, \"CONDITIONING\"],\n          [5, 4, 1, 7, 0, \"CLIP\"],\n          [6, 7, 0, 3, 2, \"CONDITIONING\"],\n          [7, 3, 0, 8, 0, \"LATENT\"],\n          [8, 4, 2, 8, 1, \"VAE\"],\n          [9, 8, 0, 9, 0, \"IMAGE\"]\n        ],\n        \"groups\": [],\n        \"config\": {},\n        \"extra\": {\n          \"ds\": {\n            \"scale\": 1.5301190119719044,\n            \"offset\": [-237.63651232141467, -385.93479917929676]\n          },\n          \"frontendVersion\": \"1.27.5\"\n        },\n        \"version\": 0.4\n      }\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/prompt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"prompt"
+							]
+						},
+						"description": "Submit a workflow for execution with Chrome-compatible headers and complete workflow metadata. Returns a prompt_id that can be used to track execution."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Workflow (Debug - Force Execution)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB,en-US;q=0.9,en;q=0.8"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Comfy-User",
+								"value": ""
+							},
+							{
+								"key": "Origin",
+								"value": "{{frontend_url}}"
+							},
+							{
+								"key": "Referer",
+								"value": "{{frontend_url}}/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-origin"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"client_id\": \"{{$randomUUID}}\",\n  \"prompt\": {\n    \"3\": {\n      \"inputs\": {\n        \"seed\": {{$randomInt}},\n        \"steps\": 20,\n        \"cfg\": 8,\n        \"sampler_name\": \"euler\",\n        \"scheduler\": \"normal\",\n        \"denoise\": 1,\n        \"model\": [\n          \"4\",\n          0\n        ],\n        \"positive\": [\n          \"6\",\n          0\n        ],\n        \"negative\": [\n          \"7\",\n          0\n        ],\n        \"latent_image\": [\n          \"5\",\n          0\n        ]\n      },\n      \"class_type\": \"KSampler\",\n      \"_meta\": {\n        \"title\": \"KSampler\"\n      }\n    },\n    \"4\": {\n      \"inputs\": {\n        \"ckpt_name\": \"v1-5-pruned-emaonly-fp16.safetensors\"\n      },\n      \"class_type\": \"CheckpointLoaderSimple\",\n      \"_meta\": {\n        \"title\": \"Load Checkpoint\"\n      }\n    },\n    \"5\": {\n      \"inputs\": {\n        \"width\": 512,\n        \"height\": 512,\n        \"batch_size\": 2\n      },\n      \"class_type\": \"EmptyLatentImage\",\n      \"_meta\": {\n        \"title\": \"Empty Latent Image\"\n      }\n    },\n    \"6\": {\n      \"inputs\": {\n        \"text\": \"{{$randomLoremWords}} aesthetic office next gen\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"7\": {\n      \"inputs\": {\n        \"text\": \"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"8\": {\n      \"inputs\": {\n        \"samples\": [\n          \"3\",\n          0\n        ],\n        \"vae\": [\n          \"4\",\n          2\n        ]\n      },\n      \"class_type\": \"VAEDecode\",\n      \"_meta\": {\n        \"title\": \"VAE Decode\"\n      }\n    },\n    \"9\": {\n      \"inputs\": {\n        \"filename_prefix\": \"ComfyUI-Debug-{{$timestamp}}\",\n        \"images\": [\n          \"8\",\n          0\n        ]\n      },\n      \"class_type\": \"SaveImage\",\n      \"_meta\": {\n        \"title\": \"Save Image\"\n      }\n    }\n  },\n  \"extra_data\": {\n    \"extra_pnginfo\": {\n      \"workflow\": {\n        \"id\": \"{{$randomUUID}}\",\n        \"revision\": 0,\n        \"last_node_id\": 9,\n        \"last_link_id\": 9,\n        \"nodes\": [\n          {\n            \"id\": 4,\n            \"type\": \"CheckpointLoaderSimple\",\n            \"pos\": [26, 474],\n            \"size\": [315, 98],\n            \"flags\": {},\n            \"order\": 0,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"MODEL\",\n                \"type\": \"MODEL\",\n                \"slot_index\": 0,\n                \"links\": [1]\n              },\n              {\n                \"name\": \"CLIP\",\n                \"type\": \"CLIP\",\n                \"slot_index\": 1,\n                \"links\": [3, 5]\n              },\n              {\n                \"name\": \"VAE\",\n                \"type\": \"VAE\",\n                \"slot_index\": 2,\n                \"links\": [8]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CheckpointLoaderSimple\",\n              \"models\": [\n                {\n                  \"name\": \"v1-5-pruned-emaonly-fp16.safetensors\",\n                  \"url\": \"https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors?download=true\",\n                  \"directory\": \"checkpoints\"\n                }\n              ]\n            },\n            \"widgets_values\": [\"v1-5-pruned-emaonly-fp16.safetensors\"]\n          },\n          {\n            \"id\": 8,\n            \"type\": \"VAEDecode\",\n            \"pos\": [1209, 188],\n            \"size\": [210, 46],\n            \"flags\": {},\n            \"order\": 5,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"samples\",\n                \"type\": \"LATENT\",\n                \"link\": 7\n              },\n              {\n                \"name\": \"vae\",\n                \"type\": \"VAE\",\n                \"link\": 8\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"IMAGE\",\n                \"type\": \"IMAGE\",\n                \"slot_index\": 0,\n                \"links\": [9]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"VAEDecode\"\n            },\n            \"widgets_values\": []\n          },\n          {\n            \"id\": 6,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [415, 186],\n            \"size\": [422.84503173828125, 164.31304931640625],\n            \"flags\": {},\n            \"order\": 2,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 3\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [4]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"{{$randomLoremWords}} aesthetic office next gen\"]\n          },\n          {\n            \"id\": 7,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [413, 389],\n            \"size\": [425.27801513671875, 180.6060791015625],\n            \"flags\": {},\n            \"order\": 3,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 5\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [6]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\"]\n          },\n          {\n            \"id\": 9,\n            \"type\": \"SaveImage\",\n            \"pos\": [1475.568359375, 284.2596130371094],\n            \"size\": [210, 270],\n            \"flags\": {},\n            \"order\": 6,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"images\",\n                \"type\": \"IMAGE\",\n                \"link\": 9\n              }\n            ],\n            \"outputs\": [],\n            \"properties\": {},\n            \"widgets_values\": [\"ComfyUI-Debug-{{$timestamp}}\"]\n          },\n          {\n            \"id\": 3,\n            \"type\": \"KSampler\",\n            \"pos\": [863, 186],\n            \"size\": [315, 262],\n            \"flags\": {},\n            \"order\": 4,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"model\",\n                \"type\": \"MODEL\",\n                \"link\": 1\n              },\n              {\n                \"name\": \"positive\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 4\n              },\n              {\n                \"name\": \"negative\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 6\n              },\n              {\n                \"name\": \"latent_image\",\n                \"type\": \"LATENT\",\n                \"link\": 2\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [7]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"KSampler\"\n            },\n            \"widgets_values\": [{{$randomInt}}, \"randomize\", 20, 8, \"euler\", \"normal\", 1]\n          },\n          {\n            \"id\": 5,\n            \"type\": \"EmptyLatentImage\",\n            \"pos\": [473, 609],\n            \"size\": [315, 106],\n            \"flags\": {},\n            \"order\": 1,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [2]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"EmptyLatentImage\"\n            },\n            \"widgets_values\": [512, 512, 2]\n          }\n        ],\n        \"links\": [\n          [1, 4, 0, 3, 0, \"MODEL\"],\n          [2, 5, 0, 3, 3, \"LATENT\"],\n          [3, 4, 1, 6, 0, \"CLIP\"],\n          [4, 6, 0, 3, 1, \"CONDITIONING\"],\n          [5, 4, 1, 7, 0, \"CLIP\"],\n          [6, 7, 0, 3, 2, \"CONDITIONING\"],\n          [7, 3, 0, 8, 0, \"LATENT\"],\n          [8, 4, 2, 8, 1, \"VAE\"],\n          [9, 8, 0, 9, 0, \"IMAGE\"]\n        ],\n        \"groups\": [],\n        \"config\": {},\n        \"extra\": {\n          \"ds\": {\n            \"scale\": 1.5301190119719044,\n            \"offset\": [-237.63651232141467, -385.93479917929676]\n          },\n          \"frontendVersion\": \"1.27.5\"\n        },\n        \"version\": 0.4\n      }\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{frontend_url}}/api/prompt",
+							"host": [
+								"{{frontend_url}}"
+							],
+							"path": [
+								"api",
+								"prompt"
+							]
+						},
+						"description": "Debug request with random values to force execution and bypass caching. Uses random seed, timestamp, and text to ensure unique execution."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Workflow (Frontend Dev Server)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB,en-US;q=0.9,en;q=0.8"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "max-age=0"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Comfy-User",
+								"value": ""
+							},
+							{
+								"key": "Origin",
+								"value": "{{frontend_url}}"
+							},
+							{
+								"key": "Referer",
+								"value": "{{frontend_url}}/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-origin"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"client_id\": \"{{$randomUUID}}\",\n  \"prompt\": {\n    \"3\": {\n      \"inputs\": {\n        \"seed\": 282129603719869,\n        \"steps\": 20,\n        \"cfg\": 8,\n        \"sampler_name\": \"euler\",\n        \"scheduler\": \"normal\",\n        \"denoise\": 1,\n        \"model\": [\n          \"4\",\n          0\n        ],\n        \"positive\": [\n          \"6\",\n          0\n        ],\n        \"negative\": [\n          \"7\",\n          0\n        ],\n        \"latent_image\": [\n          \"5\",\n          0\n        ]\n      },\n      \"class_type\": \"KSampler\",\n      \"_meta\": {\n        \"title\": \"KSampler\"\n      }\n    },\n    \"4\": {\n      \"inputs\": {\n        \"ckpt_name\": \"v1-5-pruned-emaonly-fp16.safetensors\"\n      },\n      \"class_type\": \"CheckpointLoaderSimple\",\n      \"_meta\": {\n        \"title\": \"Load Checkpoint\"\n      }\n    },\n    \"5\": {\n      \"inputs\": {\n        \"width\": 512,\n        \"height\": 512,\n        \"batch_size\": 2\n      },\n      \"class_type\": \"EmptyLatentImage\",\n      \"_meta\": {\n        \"title\": \"Empty Latent Image\"\n      }\n    },\n    \"6\": {\n      \"inputs\": {\n        \"text\": \"aesthetic office next gen\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"7\": {\n      \"inputs\": {\n        \"text\": \"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\",\n      \"_meta\": {\n        \"title\": \"CLIP Text Encode (Prompt)\"\n      }\n    },\n    \"8\": {\n      \"inputs\": {\n        \"samples\": [\n          \"3\",\n          0\n        ],\n        \"vae\": [\n          \"4\",\n          2\n        ]\n      },\n      \"class_type\": \"VAEDecode\",\n      \"_meta\": {\n        \"title\": \"VAE Decode\"\n      }\n    },\n    \"9\": {\n      \"inputs\": {\n        \"filename_prefix\": \"ComfyUI\",\n        \"images\": [\n          \"8\",\n          0\n        ]\n      },\n      \"class_type\": \"SaveImage\",\n      \"_meta\": {\n        \"title\": \"Save Image\"\n      }\n    }\n  },\n  \"extra_data\": {\n    \"extra_pnginfo\": {\n      \"workflow\": {\n        \"id\": \"67331c09-54ac-4dd5-8fab-d041bb9efb83\",\n        \"revision\": 0,\n        \"last_node_id\": 9,\n        \"last_link_id\": 9,\n        \"nodes\": [\n          {\n            \"id\": 4,\n            \"type\": \"CheckpointLoaderSimple\",\n            \"pos\": [26, 474],\n            \"size\": [315, 98],\n            \"flags\": {},\n            \"order\": 0,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"MODEL\",\n                \"type\": \"MODEL\",\n                \"slot_index\": 0,\n                \"links\": [1]\n              },\n              {\n                \"name\": \"CLIP\",\n                \"type\": \"CLIP\",\n                \"slot_index\": 1,\n                \"links\": [3, 5]\n              },\n              {\n                \"name\": \"VAE\",\n                \"type\": \"VAE\",\n                \"slot_index\": 2,\n                \"links\": [8]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CheckpointLoaderSimple\",\n              \"models\": [\n                {\n                  \"name\": \"v1-5-pruned-emaonly-fp16.safetensors\",\n                  \"url\": \"https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors?download=true\",\n                  \"directory\": \"checkpoints\"\n                }\n              ]\n            },\n            \"widgets_values\": [\"v1-5-pruned-emaonly-fp16.safetensors\"]\n          },\n          {\n            \"id\": 8,\n            \"type\": \"VAEDecode\",\n            \"pos\": [1209, 188],\n            \"size\": [210, 46],\n            \"flags\": {},\n            \"order\": 5,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"samples\",\n                \"type\": \"LATENT\",\n                \"link\": 7\n              },\n              {\n                \"name\": \"vae\",\n                \"type\": \"VAE\",\n                \"link\": 8\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"IMAGE\",\n                \"type\": \"IMAGE\",\n                \"slot_index\": 0,\n                \"links\": [9]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"VAEDecode\"\n            },\n            \"widgets_values\": []\n          },\n          {\n            \"id\": 6,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [415, 186],\n            \"size\": [422.84503173828125, 164.31304931640625],\n            \"flags\": {},\n            \"order\": 2,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 3\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [4]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"aesthetic office next gen\"]\n          },\n          {\n            \"id\": 7,\n            \"type\": \"CLIPTextEncode\",\n            \"pos\": [413, 389],\n            \"size\": [425.27801513671875, 180.6060791015625],\n            \"flags\": {},\n            \"order\": 3,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"clip\",\n                \"type\": \"CLIP\",\n                \"link\": 5\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"CONDITIONING\",\n                \"type\": \"CONDITIONING\",\n                \"slot_index\": 0,\n                \"links\": [6]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"CLIPTextEncode\"\n            },\n            \"widgets_values\": [\"blurry, distorted, extra limbs, low quality, text, porn, sexual content, nudes\"]\n          },\n          {\n            \"id\": 9,\n            \"type\": \"SaveImage\",\n            \"pos\": [1475.568359375, 284.2596130371094],\n            \"size\": [210, 270],\n            \"flags\": {},\n            \"order\": 6,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"images\",\n                \"type\": \"IMAGE\",\n                \"link\": 9\n              }\n            ],\n            \"outputs\": [],\n            \"properties\": {},\n            \"widgets_values\": [\"ComfyUI\"]\n          },\n          {\n            \"id\": 3,\n            \"type\": \"KSampler\",\n            \"pos\": [863, 186],\n            \"size\": [315, 262],\n            \"flags\": {},\n            \"order\": 4,\n            \"mode\": 0,\n            \"inputs\": [\n              {\n                \"name\": \"model\",\n                \"type\": \"MODEL\",\n                \"link\": 1\n              },\n              {\n                \"name\": \"positive\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 4\n              },\n              {\n                \"name\": \"negative\",\n                \"type\": \"CONDITIONING\",\n                \"link\": 6\n              },\n              {\n                \"name\": \"latent_image\",\n                \"type\": \"LATENT\",\n                \"link\": 2\n              }\n            ],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [7]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"KSampler\"\n            },\n            \"widgets_values\": [282129603719869, \"randomize\", 20, 8, \"euler\", \"normal\", 1]\n          },\n          {\n            \"id\": 5,\n            \"type\": \"EmptyLatentImage\",\n            \"pos\": [473, 609],\n            \"size\": [315, 106],\n            \"flags\": {},\n            \"order\": 1,\n            \"mode\": 0,\n            \"inputs\": [],\n            \"outputs\": [\n              {\n                \"name\": \"LATENT\",\n                \"type\": \"LATENT\",\n                \"slot_index\": 0,\n                \"links\": [2]\n              }\n            ],\n            \"properties\": {\n              \"Node name for S&R\": \"EmptyLatentImage\"\n            },\n            \"widgets_values\": [512, 512, 2]\n          }\n        ],\n        \"links\": [\n          [1, 4, 0, 3, 0, \"MODEL\"],\n          [2, 5, 0, 3, 3, \"LATENT\"],\n          [3, 4, 1, 6, 0, \"CLIP\"],\n          [4, 6, 0, 3, 1, \"CONDITIONING\"],\n          [5, 4, 1, 7, 0, \"CLIP\"],\n          [6, 7, 0, 3, 2, \"CONDITIONING\"],\n          [7, 3, 0, 8, 0, \"LATENT\"],\n          [8, 4, 2, 8, 1, \"VAE\"],\n          [9, 8, 0, 9, 0, \"IMAGE\"]\n        ],\n        \"groups\": [],\n        \"config\": {},\n        \"extra\": {\n          \"ds\": {\n            \"scale\": 1.5301190119719044,\n            \"offset\": [-237.63651232141467, -385.93479917929676]\n          },\n          \"frontendVersion\": \"1.27.5\"\n        },\n        \"version\": 0.4\n      }\n    }\n  }\n}"
+						},
+						"url": {
+							"raw": "{{frontend_url}}/api/prompt",
+							"host": [
+								"{{frontend_url}}"
+							],
+							"path": [
+								"api",
+								"prompt"
+							]
+						},
+						"description": "Submit a workflow via the frontend dev server (port 5173). This matches exactly what Chrome sends when using the ComfyUI frontend interface."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Workflow (API Prefix)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt\": {\n    \"3\": {\n      \"inputs\": {\n        \"seed\": 156680208700286,\n        \"steps\": 20,\n        \"cfg\": 8,\n        \"sampler_name\": \"euler\",\n        \"scheduler\": \"normal\",\n        \"denoise\": 1,\n        \"model\": [\n          \"4\",\n          0\n        ],\n        \"positive\": [\n          \"6\",\n          0\n        ],\n        \"negative\": [\n          \"7\",\n          0\n        ],\n        \"latent_image\": [\n          \"5\",\n          0\n        ]\n      },\n      \"class_type\": \"KSampler\"\n    },\n    \"4\": {\n      \"inputs\": {\n        \"ckpt_name\": \"v1-5-pruned-emaonly.safetensors\"\n      },\n      \"class_type\": \"CheckpointLoaderSimple\"\n    },\n    \"5\": {\n      \"inputs\": {\n        \"width\": 512,\n        \"height\": 512,\n        \"batch_size\": 1\n      },\n      \"class_type\": \"EmptyLatentImage\"\n    },\n    \"6\": {\n      \"inputs\": {\n        \"text\": \"beautiful scenery nature glass bottle landscape, purple galaxy bottle,\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\"\n    },\n    \"7\": {\n      \"inputs\": {\n        \"text\": \"text, watermark\",\n        \"clip\": [\n          \"4\",\n          1\n        ]\n      },\n      \"class_type\": \"CLIPTextEncode\"\n    },\n    \"8\": {\n      \"inputs\": {\n        \"samples\": [\n          \"3\",\n          0\n        ],\n        \"vae\": [\n          \"4\",\n          2\n        ]\n      },\n      \"class_type\": \"VAEDecode\"\n    },\n    \"9\": {\n      \"inputs\": {\n        \"filename_prefix\": \"ComfyUI\",\n        \"images\": [\n          \"8\",\n          0\n        ]\n      },\n      \"class_type\": \"SaveImage\"\n    }\n  },\n  \"client_id\": \"test-client\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/prompt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"prompt"
+							]
+						},
+						"description": "Submit a workflow for execution using the /api prefix."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Raw Workflow JSON",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB,en-US;q=0.9,en;q=0.8"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "max-age=0"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Comfy-User",
+								"value": ""
+							},
+							{
+								"key": "Origin",
+								"value": "{{base_url}}"
+							},
+							{
+								"key": "Referer",
+								"value": "{{base_url}}/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-origin"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"67331c09-54ac-4dd5-8fab-d041bb9efb83\",\n  \"revision\": 0,\n  \"last_node_id\": 9,\n  \"last_link_id\": 9,\n  \"nodes\": [\n    {\n      \"id\": 4,\n      \"type\": \"CheckpointLoaderSimple\",\n      \"pos\": [26, 474],\n      \"size\": [315, 98],\n      \"flags\": {},\n      \"order\": 0,\n      \"mode\": 0,\n      \"inputs\": [\n        {\n          \"localized_name\": \"ckpt_name\",\n          \"name\": \"ckpt_name\",\n          \"type\": \"COMBO\",\n          \"widget\": {\n            \"name\": \"ckpt_name\"\n          },\n          \"link\": null\n        }\n      ],\n      \"outputs\": [\n        {\n          \"localized_name\": \"MODEL\",\n          \"name\": \"MODEL\",\n          \"type\": \"MODEL\",\n          \"slot_index\": 0,\n          \"links\": [1]\n        },\n        {\n          \"localized_name\": \"CLIP\",\n          \"name\": \"CLIP\",\n          \"type\": \"CLIP\",\n          \"slot_index\": 1,\n          \"links\": [3, 5]\n        },\n        {\n          \"localized_name\": \"VAE\",\n          \"name\": \"VAE\",\n          \"type\": \"VAE\",\n          \"slot_index\": 2,\n          \"links\": [8]\n        }\n      ],\n      \"properties\": {\n        \"Node name for S&R\": \"CheckpointLoaderSimple\",\n        \"models\": [\n          {\n            \"name\": \"v1-5-pruned-emaonly-fp16.safetensors\",\n            \"url\": \"https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors?download=true\",\n            \"directory\": \"checkpoints\"\n          }\n        ]\n      },\n      \"widgets_values\": [\"v1-5-pruned-emaonly-fp16.safetensors\"]\n    }\n  ],\n  \"links\": [\n    [1, 4, 0, 3, 0, \"MODEL\"],\n    [2, 5, 0, 3, 3, \"LATENT\"],\n    [3, 4, 1, 6, 0, \"CLIP\"],\n    [4, 6, 0, 3, 1, \"CONDITIONING\"],\n    [5, 4, 1, 7, 0, \"CLIP\"],\n    [6, 7, 0, 3, 2, \"CONDITIONING\"],\n    [7, 3, 0, 8, 0, \"LATENT\"],\n    [8, 4, 2, 8, 1, \"VAE\"],\n    [9, 8, 0, 9, 0, \"IMAGE\"]\n  ],\n  \"groups\": [],\n  \"config\": {},\n  \"extra\": {\n    \"ds\": {\n      \"scale\": 0.5434799533349894,\n      \"offset\": [711.2205507616808, 295.31565707193926]\n    }\n  },\n  \"version\": 0.4,\n  \"client_id\": \"{{$randomUUID}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/workflow",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"workflow"
+							]
+						},
+						"description": "Submit raw workflow JSON directly without conversion. The server will automatically convert it to API format and execute it."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Fresh Workflow (Auto Seed)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-GB,en-US;q=0.9,en;q=0.8"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "max-age=0"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Comfy-User",
+								"value": ""
+							},
+							{
+								"key": "Origin",
+								"value": "{{base_url}}"
+							},
+							{
+								"key": "Referer",
+								"value": "{{base_url}}/"
+							},
+							{
+								"key": "Sec-Fetch-Dest",
+								"value": "empty"
+							},
+							{
+								"key": "Sec-Fetch-Mode",
+								"value": "cors"
+							},
+							{
+								"key": "Sec-Fetch-Site",
+								"value": "same-origin"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Mobile Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"67331c09-54ac-4dd5-8fab-d041bb9efb83\",\n  \"revision\": 0,\n  \"last_node_id\": 9,\n  \"last_link_id\": 9,\n  \"nodes\": [\n    {\n      \"id\": 4,\n      \"type\": \"CheckpointLoaderSimple\",\n      \"pos\": [26, 474],\n      \"size\": [315, 98],\n      \"flags\": {},\n      \"order\": 0,\n      \"mode\": 0,\n      \"inputs\": [\n        {\n          \"localized_name\": \"ckpt_name\",\n          \"name\": \"ckpt_name\",\n          \"type\": \"COMBO\",\n          \"widget\": {\n            \"name\": \"ckpt_name\"\n          },\n          \"link\": null\n        }\n      ],\n      \"outputs\": [\n        {\n          \"localized_name\": \"MODEL\",\n          \"name\": \"MODEL\",\n          \"type\": \"MODEL\",\n          \"slot_index\": 0,\n          \"links\": [1]\n        },\n        {\n          \"localized_name\": \"CLIP\",\n          \"name\": \"CLIP\",\n          \"type\": \"CLIP\",\n          \"slot_index\": 1,\n          \"links\": [3, 5]\n        },\n        {\n          \"localized_name\": \"VAE\",\n          \"name\": \"VAE\",\n          \"type\": \"VAE\",\n          \"slot_index\": 2,\n          \"links\": [8]\n        }\n      ],\n      \"properties\": {\n        \"Node name for S&R\": \"CheckpointLoaderSimple\",\n        \"models\": [\n          {\n            \"name\": \"v1-5-pruned-emaonly-fp16.safetensors\",\n            \"url\": \"https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/main/v1-5-pruned-emaonly-fp16.safetensors?download=true\",\n            \"directory\": \"checkpoints\"\n          }\n        ]\n      },\n      \"widgets_values\": [\"v1-5-pruned-emaonly-fp16.safetensors\"]\n    }\n  ],\n  \"links\": [\n    [1, 4, 0, 3, 0, \"MODEL\"],\n    [2, 5, 0, 3, 3, \"LATENT\"],\n    [3, 4, 1, 6, 0, \"CLIP\"],\n    [4, 6, 0, 3, 1, \"CONDITIONING\"],\n    [5, 4, 1, 7, 0, \"CLIP\"],\n    [6, 7, 0, 3, 2, \"CONDITIONING\"],\n    [7, 3, 0, 8, 0, \"LATENT\"],\n    [8, 4, 2, 8, 1, \"VAE\"],\n    [9, 8, 0, 9, 0, \"IMAGE\"]\n  ],\n  \"groups\": [],\n  \"config\": {},\n  \"extra\": {\n    \"ds\": {\n      \"scale\": 0.5434799533349894,\n      \"offset\": [711.2205507616808, 295.31565707193926]\n    }\n  },\n  \"version\": 0.4,\n  \"client_id\": \"{{$randomUUID}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/workflow/fresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"workflow",
+								"fresh"
+							]
+						},
+						"description": "Submit raw workflow JSON with automatic seed generation for fresh execution every time. Prevents caching and ensures unique results."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Queue Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/queue",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"queue"
+							]
+						},
+						"description": "Get current queue status including running and pending prompts."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Queue Status (API Prefix)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/queue",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"queue"
+							]
+						},
+						"description": "Get current queue status using the /api prefix."
+					},
+					"response": []
+				}
+			],
+			"description": "Core APIs for workflow submission and queue management"
+		},
+		{
+			"name": "History & Results",
+			"item": [
+				{
+					"name": "Get All History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/history",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"history"
+							]
+						},
+						"description": "Get all execution history."
+					},
+					"response": []
+				},
+				{
+					"name": "Get History with Limit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/history?max_items=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"history"
+							],
+							"query": [
+								{
+									"key": "max_items",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get execution history with a limit on the number of items returned."
+					},
+					"response": []
+				},
+				{
+					"name": "Get History by Prompt ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/history/{{prompt_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"history",
+								"{{prompt_id}}"
+							]
+						},
+						"description": "Get execution history for a specific prompt ID. Use the prompt_id returned from the workflow submission."
+					},
+					"response": []
+				},
+				{
+					"name": "Clear History",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clear\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/history",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"history"
+							]
+						},
+						"description": "Clear all execution history."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Specific History Items",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"delete\": [\"prompt-id-1\", \"prompt-id-2\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/history",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"history"
+							]
+						},
+						"description": "Delete specific history items by prompt ID."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for retrieving and managing execution history and results"
+		},
+		{
+			"name": "Queue Management",
+			"item": [
+				{
+					"name": "Clear Queue",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clear\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/queue",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"queue"
+							]
+						},
+						"description": "Clear all pending items in the queue."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Queue Items",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"delete\": [\"prompt-id-1\", \"prompt-id-2\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/queue",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"queue"
+							]
+						},
+						"description": "Delete specific items from the queue by prompt ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Interrupt Execution",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "{{base_url}}/interrupt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"interrupt"
+							]
+						},
+						"description": "Interrupt the currently executing workflow."
+					},
+					"response": []
+				},
+				{
+					"name": "Interrupt Specific Prompt",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"prompt_id\": \"{{prompt_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/interrupt",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"interrupt"
+							]
+						},
+						"description": "Interrupt a specific prompt by its ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Free Memory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"free_memory\": true,\n  \"unload_models\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/free",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"free"
+							]
+						},
+						"description": "Free memory and optionally unload models."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for managing the execution queue and system resources"
+		},
+		{
+			"name": "System Information",
+			"item": [
+				{
+					"name": "Get System Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/system_stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"system_stats"
+							]
+						},
+						"description": "Get system statistics including memory usage, device info, and ComfyUI version."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Features",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/features",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"features"
+							]
+						},
+						"description": "Get server feature flags and capabilities."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Object Info (All Nodes)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/object_info",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"object_info"
+							]
+						},
+						"description": "Get information about all available nodes including their inputs, outputs, and descriptions."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Object Info (Specific Node)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/object_info/KSampler",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"object_info",
+								"KSampler"
+							]
+						},
+						"description": "Get information about a specific node type."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for getting system information and node details"
+		},
+		{
+			"name": "Models & Files",
+			"item": [
+				{
+					"name": "Get Model Types",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/models",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"models"
+							]
+						},
+						"description": "Get list of available model types (checkpoints, loras, vae, etc.)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Models by Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/models/checkpoints",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"models",
+								"checkpoints"
+							]
+						},
+						"description": "Get list of models for a specific type (e.g., checkpoints, loras, vae)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Embeddings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/embeddings",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"embeddings"
+							]
+						},
+						"description": "Get list of available text embeddings."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Extensions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/extensions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"extensions"
+							]
+						},
+						"description": "Get list of available web extensions."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Workflow Templates",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/workflow_templates",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflow_templates"
+							]
+						},
+						"description": "Get available workflow templates from custom nodes."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for managing models, embeddings, and workflow templates"
+		},
+		{
+			"name": "File Upload & Management",
+			"item": [
+				{
+					"name": "Upload Image",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "overwrite",
+									"value": "false",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "input",
+									"type": "text"
+								},
+								{
+									"key": "subfolder",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/upload/image",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"upload",
+								"image"
+							]
+						},
+						"description": "Upload an image file to the input directory."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Mask",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "original_ref",
+									"value": "{\"filename\": \"test.png\", \"type\": \"input\", \"subfolder\": \"\"}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/upload/mask",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"upload",
+								"mask"
+							]
+						},
+						"description": "Upload a mask image for an existing image."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for uploading and managing files"
+		},
+		{
+			"name": "Image Viewing & Metadata",
+			"item": [
+				{
+					"name": "View Image",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/view?filename={{filename}}&type=output",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"view"
+							],
+							"query": [
+								{
+									"key": "filename",
+									"value": "{{filename}}"
+								},
+								{
+									"key": "type",
+									"value": "output"
+								}
+							]
+						},
+						"description": "View an image file from the output directory."
+					},
+					"response": []
+				},
+				{
+					"name": "View Image with Preview",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/view?filename={{filename}}&type=output&preview=webp;90",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"view"
+							],
+							"query": [
+								{
+									"key": "filename",
+									"value": "{{filename}}"
+								},
+								{
+									"key": "type",
+									"value": "output"
+								},
+								{
+									"key": "preview",
+									"value": "webp;90"
+								}
+							]
+						},
+						"description": "View an image with preview formatting (webp, 90% quality)."
+					},
+					"response": []
+				},
+				{
+					"name": "View Image Channel (RGB)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/view?filename={{filename}}&type=output&channel=rgb",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"view"
+							],
+							"query": [
+								{
+									"key": "filename",
+									"value": "{{filename}}"
+								},
+								{
+									"key": "type",
+									"value": "output"
+								},
+								{
+									"key": "channel",
+									"value": "rgb"
+								}
+							]
+						},
+						"description": "View only the RGB channels of an image."
+					},
+					"response": []
+				},
+				{
+					"name": "View Image Channel (Alpha)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/view?filename={{filename}}&type=output&channel=a",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"view"
+							],
+							"query": [
+								{
+									"key": "filename",
+									"value": "{{filename}}"
+								},
+								{
+									"key": "type",
+									"value": "output"
+								},
+								{
+									"key": "channel",
+									"value": "a"
+								}
+							]
+						},
+						"description": "View only the alpha channel of an image."
+					},
+					"response": []
+				},
+				{
+					"name": "View Model Metadata",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/view_metadata/checkpoints?filename={{model_filename}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"view_metadata",
+								"checkpoints"
+							],
+							"query": [
+								{
+									"key": "filename",
+									"value": "{{model_filename}}"
+								}
+							]
+						},
+						"description": "View metadata for a model file (safetensors format)."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for viewing images and accessing file metadata"
+		},
+		{
+			"name": "User Management",
+			"item": [
+				{
+					"name": "Get Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Get information about users (multi-user mode)."
+					},
+					"response": []
+				},
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"testuser\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Create a new user (multi-user mode)."
+					},
+					"response": []
+				},
+				{
+					"name": "List User Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/userdata",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"userdata"
+							]
+						},
+						"description": "List user data files."
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for user management (multi-user mode)"
+		},
+		{
+			"name": "Internal APIs",
+			"item": [
+				{
+					"name": "Get Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/internal/logs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"internal",
+								"logs"
+							]
+						},
+						"description": "Get formatted logs (internal use only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Raw Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/internal/logs/raw",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"internal",
+								"logs",
+								"raw"
+							]
+						},
+						"description": "Get raw logs with metadata (internal use only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Subscribe to Logs",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": \"test-client\",\n  \"enabled\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/internal/logs/subscribe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"internal",
+								"logs",
+								"subscribe"
+							]
+						},
+						"description": "Subscribe to log updates (internal use only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Folder Paths",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/internal/folder_paths",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"internal",
+								"folder_paths"
+							]
+						},
+						"description": "Get folder paths configuration (internal use only)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Files by Directory Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/internal/files/output",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"internal",
+								"files",
+								"output"
+							]
+						},
+						"description": "Get files from a specific directory type (output, input, temp) (internal use only)."
+					},
+					"response": []
+				}
+			],
+			"description": "Internal APIs for ComfyUI frontend use only"
+		},
+		{
+			"name": "WebSocket Connection",
+			"item": [
+				{
+					"name": "WebSocket Connection",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/ws?clientId={{client_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"ws"
+							],
+							"query": [
+								{
+									"key": "clientId",
+									"value": "{{client_id}}"
+								}
+							]
+						},
+						"description": "WebSocket connection for real-time updates during workflow execution. Use this to monitor progress, execution status, and receive results."
+					},
+					"response": []
+				}
+			],
+			"description": "WebSocket connection for real-time workflow execution updates"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-generate prompt_id if not set",
+					"if (!pm.collectionVariables.get('prompt_id')) {",
+					"    pm.collectionVariables.set('prompt_id', pm.variables.replaceIn('{{$randomUUID}}'));",
+					"}",
+					"",
+					"// Auto-generate client_id if not set",
+					"if (!pm.collectionVariables.get('client_id')) {",
+					"    pm.collectionVariables.set('client_id', 'client-' + Math.random().toString(36).substr(2, 9));",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-extract prompt_id from workflow submission responses",
+					"if (pm.response.json() && pm.response.json().prompt_id) {",
+					"    pm.collectionVariables.set('prompt_id', pm.response.json().prompt_id);",
+					"    console.log('Set prompt_id to:', pm.response.json().prompt_id);",
+					"}",
+					"",
+					"// Auto-extract filename from upload responses",
+					"if (pm.response.json() && pm.response.json().name) {",
+					"    pm.collectionVariables.set('filename', pm.response.json().name);",
+					"    console.log('Set filename to:', pm.response.json().name);",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8188",
+			"type": "string",
+			"description": "ComfyUI backend server URL (default port 8188)"
+		},
+		{
+			"key": "frontend_url",
+			"value": "http://localhost:5173",
+			"type": "string",
+			"description": "ComfyUI frontend dev server URL (when using frontend development mode)"
+		},
+		{
+			"key": "prompt_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "client_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "filename",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "model_filename",
+			"value": "v1-5-pruned-emaonly.safetensors",
+			"type": "string"
+		}
+	]
+}
